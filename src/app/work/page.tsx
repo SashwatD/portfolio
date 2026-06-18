@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { FadeIn } from "@/components/fade-in";
 import { ProjectCard } from "@/components/project-card";
-import { currentProjects, pastProjects } from "@/lib/projects";
+import { experience, projects } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "Work — Sashwat Dhanuka",
-  description: "Selected projects across data, ML, and quantitative finance.",
+  description: "Experience and projects across software, data, and finance.",
 };
 
 export default function WorkPage() {
@@ -14,23 +14,18 @@ export default function WorkPage() {
       <FadeIn>
         <p className="eyebrow">// Work</p>
         <h1 className="display mt-4 text-4xl tracking-tight sm:text-5xl">
-          Things I&apos;ve built.
+          Experience &amp; projects.
         </h1>
-        <p className="mt-5 max-w-xl text-ink-2">
-          A curated set — chosen to show range across engineering, data, and
-          finance rather than to list everything. Each is framed by what it set
-          out to prove.
-        </p>
       </FadeIn>
 
       <section className="mt-14">
         <FadeIn>
-          <h2 className="eyebrow mb-2">// Current</h2>
+          <h2 className="eyebrow mb-2">// Experience</h2>
         </FadeIn>
         <div>
-          {currentProjects.map((project, i) => (
-            <FadeIn key={project.slug} delay={i * 0.06}>
-              <ProjectCard project={project} index={i} />
+          {experience.map((entry, i) => (
+            <FadeIn key={entry.slug} delay={i * 0.06}>
+              <ProjectCard entry={entry} index={i} />
             </FadeIn>
           ))}
         </div>
@@ -38,12 +33,12 @@ export default function WorkPage() {
 
       <section className="mt-16">
         <FadeIn>
-          <h2 className="eyebrow mb-2">// Earlier</h2>
+          <h2 className="eyebrow mb-2">// Projects</h2>
         </FadeIn>
         <div>
-          {pastProjects.map((project, i) => (
-            <FadeIn key={project.slug} delay={i * 0.06}>
-              <ProjectCard project={project} index={currentProjects.length + i} />
+          {projects.map((entry, i) => (
+            <FadeIn key={entry.slug} delay={i * 0.06}>
+              <ProjectCard entry={entry} index={i} />
             </FadeIn>
           ))}
         </div>

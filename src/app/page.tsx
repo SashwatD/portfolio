@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { FadeIn } from "@/components/fade-in";
 import { ProjectCard } from "@/components/project-card";
-import { currentProjects, pastProjects } from "@/lib/projects";
+import { experience, projects } from "@/lib/projects";
 
 const stack = [
   "Python",
@@ -14,7 +14,7 @@ const stack = [
 ];
 
 export default function Home() {
-  const featured = [...currentProjects, ...pastProjects].slice(0, 3);
+  const featured = [projects[0], experience[0], projects[1]];
 
   return (
     <div className="mx-auto max-w-4xl px-6">
@@ -22,32 +22,27 @@ export default function Home() {
       <section className="pt-20 pb-16 sm:pt-28 sm:pb-20">
         <FadeIn>
           <p className="eyebrow">CS + Economics · Ashoka University</p>
-          <h1 className="display display-hero mt-6">
-            Building software.
-            <br />
-            <span className="text-accent">Reading markets.</span>
-          </h1>
-          <p className="mt-7 max-w-xl text-lg text-ink-2">
-            I work at the seam of engineering and finance — shipping data and ML
-            systems, and writing investment memos on the companies worth
-            understanding.
+          <h1 className="display display-hero mt-6">Sashwat Dhanuka</h1>
+          <p className="mt-6 max-w-xl text-lg text-ink-2">
+            B.Sc Computer Science and Entrepreneurial Leadership, with a Minor in
+            Economics.
           </p>
         </FadeIn>
 
         <FadeIn delay={0.1}>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
             <Link
-              href="/writing"
+              href="/work"
               className="group inline-flex items-center gap-2 rounded-sm bg-ink px-4 py-2.5 text-bg transition-colors hover:bg-accent"
             >
-              Read the memos
+              See the work
               <ArrowRight
                 size={15}
                 className="transition-transform group-hover:translate-x-0.5"
               />
             </Link>
-            <Link href="/work" className="link-underline text-ink-2 hover:text-ink">
-              See the work
+            <Link href="/writing" className="link-underline text-ink-2 hover:text-ink">
+              Writing
             </Link>
           </div>
         </FadeIn>
@@ -105,9 +100,9 @@ export default function Home() {
           </div>
         </FadeIn>
         <div className="mt-4">
-          {featured.map((project, i) => (
-            <FadeIn key={project.slug} delay={i * 0.06}>
-              <ProjectCard project={project} index={i} />
+          {featured.map((entry, i) => (
+            <FadeIn key={entry.slug} delay={i * 0.06}>
+              <ProjectCard entry={entry} index={i} />
             </FadeIn>
           ))}
         </div>

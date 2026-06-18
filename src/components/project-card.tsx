@@ -1,18 +1,18 @@
 import { ArrowUpRight } from "lucide-react";
-import type { Project } from "@/lib/projects";
+import type { Entry } from "@/lib/projects";
 
 export function ProjectCard({
-  project,
+  entry,
   index,
 }: {
-  project: Project;
+  entry: Entry;
   index: number;
 }) {
-  const Wrapper = project.href ? "a" : "div";
+  const Wrapper = entry.href ? "a" : "div";
   return (
     <Wrapper
-      {...(project.href
-        ? { href: project.href, target: "_blank", rel: "noreferrer" }
+      {...(entry.href
+        ? { href: entry.href, target: "_blank", rel: "noreferrer" }
         : {})}
       className="group grid grid-cols-[auto_1fr] gap-x-5 border-t py-8 transition-colors hover:bg-surface"
     >
@@ -22,9 +22,9 @@ export function ProjectCard({
 
       <div>
         <div className="flex items-start justify-between gap-4">
-          <h3 className="display text-xl leading-tight tracking-tight group-hover:text-accent transition-colors sm:text-2xl">
-            {project.title}
-            {project.href && (
+          <h3 className="display text-lg leading-snug tracking-tight group-hover:text-accent transition-colors sm:text-xl">
+            {entry.title}
+            {entry.href && (
               <ArrowUpRight
                 size={18}
                 className="ml-1 inline -translate-y-0.5 opacity-0 transition group-hover:opacity-100"
@@ -32,17 +32,22 @@ export function ProjectCard({
             )}
           </h3>
           <span className="mono shrink-0 pt-1 text-[0.7rem] uppercase tracking-wider text-muted">
-            {project.period}
+            {entry.period}
           </span>
         </div>
 
-        <p className="mt-2 max-w-xl text-[0.97rem] text-ink-2">{project.thesis}</p>
+        {entry.org && (
+          <p className="mono mt-1.5 text-[0.7rem] uppercase tracking-wider text-accent-ink">
+            {entry.org}
+          </p>
+        )}
 
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className="mono text-[0.68rem] uppercase tracking-wider text-accent-ink">
-            {project.context}
-          </span>
-          {project.tags.map((tag) => (
+        <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-2">
+          {entry.description}
+        </p>
+
+        <div className="mt-4 flex flex-wrap gap-2">
+          {entry.tags.map((tag) => (
             <span
               key={tag}
               className="mono rounded-sm border px-1.5 py-0.5 text-[0.66rem] text-muted"
