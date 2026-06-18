@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "en-US"
+tone_instructions: "Be concise and practical. Flag real bugs, accessibility issues, and security problems first; treat style nits as optional."
+reviews:
+  profile: "chill"
+  request_changes_workflow: false
+  high_level_summary: true
+  review_status: true
+  poem: false
+  auto_review:
+    enabled: true
+    drafts: false
+  path_filters:
+    - "!**/node_modules/**"
+    - "!**/.next/**"
+    - "!**/.claude/**"
+  path_instructions:
+    - path: "src/**/*.tsx"
+      instructions: "React/Next.js App Router. Check accessibility (focus states, alt text, aria-labels on icon-only buttons), and that interactive elements are keyboard-usable."
+chat:
+  auto_reply: true
